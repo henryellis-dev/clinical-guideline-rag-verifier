@@ -1,0 +1,41 @@
+[project]
+name = "clinical-guideline-rag-verifier"
+version = "0.1.0"
+description = "Clinical guideline RAG with hybrid retrieval, reranking, claim-level verification (quantity, entity and strength guards plus an NLI judge) and a conformal-risk-controlled release threshold."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pydantic>=2.7",
+    "pyyaml>=6",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.60"]
+openai = ["openai>=1.40"]
+bedrock = ["boto3>=1.34"]
+pinecone = ["pinecone>=5"]
+dev = ["pytest>=8", "ruff>=0.6", "httpx>=0.27"]
+
+[project.scripts]
+ragverify = "ragverify.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 160
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF007"]
+ignore = ["B008"]

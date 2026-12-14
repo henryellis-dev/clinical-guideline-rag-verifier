@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+# licensed guideline content and local indexes stay out of git; corpus/ holds only the synthetic set
+data/
+index/
+evals/runs/
+.env
+logs/
+*.log
