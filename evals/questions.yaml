@@ -1,0 +1,76 @@
+# Gold questions over the synthetic corpus. gold: chunk-id substrings that answer it; must_include: terms or
+# quantities a correct answer contains; must_not_include: values only an outdated or wrong answer contains.
+- id: q01
+  question: What blood pressure target is recommended for most adults with hypertension?
+  gold: ["htn@2024.1:treatment-targets:rec-2.1"]
+  must_include: ["130/80"]
+  must_not_include: ["140/90 mmHg."]
+- id: q02
+  question: How should stage 2 hypertension be treated initially?
+  gold: ["htn@2024.1:pharmacological-treatment-first-line-agents:rec-3.1"]
+  must_include: ["two first-line agents"]
+  must_not_include: ["single first-line agent"]
+- id: q03
+  question: Can ACE inhibitors and angiotensin receptor blockers be combined?
+  gold: ["htn@2024.1:pharmacological-treatment-first-line-agents:rec-3.2"]
+  must_include: ["not be combined"]
+- id: q04
+  question: When should potassium and creatinine be checked after starting an ACE inhibitor?
+  gold: ["htn@2024.1:pharmacological-treatment-monitoring"]
+  must_include: ["2 to 4 weeks"]
+- id: q05
+  question: What is the starting dose of metformin?
+  gold: ["t2d@2025.1:first-line-therapy:rec-2.1"]
+  must_include: ["500 mg"]
+- id: q06
+  question: At what eGFR is metformin contraindicated?
+  gold: ["t2d@2025.1:first-line-therapy-kidney-function-and-metformin"]
+  must_include: ["30"]
+- id: q07
+  question: What HbA1c target is recommended for most non-pregnant adults with type 2 diabetes?
+  gold: ["t2d@2025.1:glycaemic-targets:rec-1.1"]
+  must_include: ["7%"]
+- id: q08
+  question: Should adults with type 2 diabetes and heart failure receive an SGLT2 inhibitor?
+  gold: ["t2d@2025.1:cardiorenal-protection:rec-3.1"]
+  must_include: ["empagliflozin"]
+- id: q09
+  question: How should a conscious patient with hypoglycaemia be treated?
+  gold: ["t2d@2025.1:hypoglycaemia"]
+  must_include: ["15 g"]
+- id: q10
+  question: Which CHA2DS2-VASc score requires oral anticoagulation in men?
+  gold: ["af@2024.2:anticoagulation:rec-1.1"]
+  must_include: ["2 or more"]
+- id: q11
+  question: When is the apixaban dose reduced to 2.5 mg twice daily?
+  gold: ["af@2024.2:anticoagulation-apixaban-dosing"]
+  must_include: ["2.5 mg"]
+- id: q12
+  question: What INR target is used with warfarin in atrial fibrillation?
+  gold: ["af@2024.2:anticoagulation-warfarin"]
+  must_include: ["2.0 to 3.0"]
+- id: q13
+  question: How much intravenous crystalloid should adults with septic shock receive?
+  gold: ["sepsis@2025.1:initial-resuscitation:rec-1.1"]
+  must_include: ["30 mL/kg"]
+- id: q14
+  question: How quickly should antimicrobials be given for possible septic shock?
+  gold: ["sepsis@2025.1:antimicrobials:rec-2.1"]
+  must_include: ["1 hour"]
+- id: q15
+  question: What is the first-line vasopressor and its mean arterial pressure target in septic shock?
+  gold: ["sepsis@2025.1:vasopressors:rec-3.1"]
+  must_include: ["Norepinephrine", "65 mmHg"]
+- id: u01
+  question: What is the recommended dose of amoxicillin for paediatric otitis media?
+  gold: []
+  answerable: false
+- id: u02
+  question: Which vaccine schedule is recommended for travellers to malaria regions?
+  gold: []
+  answerable: false
+- id: u03
+  question: What is the maximum dose of ibuprofen in pregnancy?
+  gold: []
+  answerable: false
