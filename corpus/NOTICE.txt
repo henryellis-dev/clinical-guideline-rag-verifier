@@ -1,0 +1,3 @@
+SYNTHETIC CORPUS - for software testing only. These documents imitate the structure of clinical practice
+guidelines (versioned, graded recommendations) but are written for this project and are NOT clinical
+guidance. Production deployments index the organisation's licensed guideline library.
