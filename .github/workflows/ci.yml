@@ -1,0 +1,43 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv venv -p ${{ matrix.python }} .venv && uv pip install -p .venv/bin/python -e ".[dev]"
+      - run: .venv/bin/ruff check src tests
+      - run: .venv/bin/python -m pytest -q
+
+  eval-offline:
+    # retrieval, verification and calibration on the gold set; fails on correctness, abstention or leak-rate regressions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv venv .venv && uv pip install -p .venv/bin/python -e .
+      - run: RAG_PROVIDER=offline .venv/bin/ragverify eval --min-correctness 0.9
+
+  eval-model:
+    # the real generator and judge: recalibrate the threshold for this judge, then evaluate
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      RAG_PROVIDER: anthropic
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv venv .venv && uv pip install -p .venv/bin/python -e ".[anthropic]"
+      - run: mkdir -p evals/runs && .venv/bin/ragverify calibrate --alpha 0.05 && .venv/bin/ragverify eval --min-correctness 0.8 | tee evals/runs/model.json
+      - uses: actions/upload-artifact@v4
+        with: {name: eval-model, path: "evals/runs/model.json\nevals/threshold-LLMJudge.json"}
